@@ -27,6 +27,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .help{font-size:13px;line-height:1.55;opacity:.85;max-width:440px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 16px}
 .help b{color:#ffd23f}
 #best{font-size:14px;color:#9fe39a;font-weight:700}
+#ver{font-size:12px;color:rgba(255,255,255,.4);font-weight:600;margin-top:2px}
+.card{background:#141b26;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px 24px;max-width:440px;width:88%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.uh{font-weight:900;font-style:italic;font-size:26px;color:#ffd23f;margin-bottom:12px}
+#u-list{text-align:left;font-size:15px;line-height:1.6;margin-bottom:18px}
+#u-list div{padding:3px 0 3px 22px;position:relative}
+#u-list div::before{content:"\25B8";position:absolute;left:4px;color:#ff5b3a}
+#update .btn{width:100%;font-size:18px;padding:13px}
 #langtog{display:flex;gap:10px;margin-top:4px}
 .lang{appearance:none;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:700;padding:9px 20px;border-radius:12px;cursor:pointer}
 .lang.on{border-color:#ffd23f;background:rgba(255,210,63,.2);color:#ffd23f}
@@ -42,11 +49,20 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   <button class="btn" id="play"></button>
   <div id="best"></div>
   <div class="help" id="m-help"></div>
+  <div id="ver"></div>
 </div>
 <div id="pause" class="ov hidden">
   <div class="logo" id="p-title" style="font-size:56px"></div>
   <button class="btn" id="resume"></button>
+  <button class="btn sec" id="tomenu"></button>
   <button class="btn sec" id="restart"></button>
+</div>
+<div id="update" class="ov hidden">
+  <div class="card">
+    <div class="uh" id="u-title"></div>
+    <div id="u-list"></div>
+    <button class="btn" id="u-ok"></button>
+  </div>
 </div>
 <script>
 'use strict';
@@ -97,6 +113,12 @@ const LANG={
 };
 function T(k){return LANG[lang][k]}
 function NF(n){return n.toLocaleString(lang==='de'?'de-DE':'en-US')}
+const VERSION='1.3';
+const UILANG={de:{umenu:'ZURÜCK ZUM MENÜ',uok:'LOS GEHT’S',unew:'Neu in Version '},en:{umenu:'BACK TO MENU',uok:'LET’S GO',unew:'New in version '}};
+function U(k){return UILANG[lang][k]}
+const CHANGELOG={
+ de:['Zwei Joysticks: links Gas &amp; rückwärts, rechts lenken','Mehr Soundeffekte (Motorstart, Münzen, Warnton)','Polizei weniger aggressiv – mehr Zeit zur Flucht','„Zurück zum Menü“ im Pause-Fenster','Dieses „Was ist neu“-Fenster'],
+ en:['Two joysticks: left = gas &amp; reverse, right = steer','More sound effects (engine start, coins, warning)','Police less aggressive – more time to escape','“Back to menu” in the pause screen','This “what’s new” window']};
 
 // ================= Textures =================
 function tex(size,base,fn){const c=mkCanvas(size,size),g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,size,size);fn(g,size);return ctx.createPattern(c,'repeat')}
@@ -941,7 +963,12 @@ function applyLang(){
   document.getElementById('m-help').innerHTML=T('help');
   document.getElementById('p-title').textContent=T('paused');
   document.getElementById('resume').textContent=T('resume');
+  document.getElementById('tomenu').textContent=U('umenu');
   document.getElementById('restart').textContent=T('newgame');
+  document.getElementById('ver').textContent='v'+VERSION;
+  document.getElementById('u-title').textContent=U('unew')+VERSION;
+  document.getElementById('u-ok').textContent=U('uok');
+  document.getElementById('u-list').innerHTML=CHANGELOG[lang].map(x=>'<div>'+x+'</div>').join('');
   for(const b of document.querySelectorAll('.lang'))b.classList.toggle('on',b.dataset.l===lang);
   updateBest();
 }
@@ -952,6 +979,12 @@ function setPause(p){paused=p;pauseEl.classList.toggle('hidden',!p);for(const k 
 document.getElementById('play').addEventListener('click',()=>{audioInit();sfxClick();menuEl.classList.add('hidden');state='play';newGame();showBig(T('welcome'),T('welcomeSub'),'#ffd23f')});
 document.getElementById('resume').addEventListener('click',()=>{audioInit();sfxClick();setPause(false)});
 document.getElementById('restart').addEventListener('click',()=>{audioInit();sfxClick();money=0;shownMoney=0;save();setPause(false);newGame()});
+function gotoMenu(){save();paused=false;pauseEl.classList.add('hidden');state='menu';menuEl.classList.remove('hidden');updateBest();joyL.active=joyR.active=false;btn.act.down=btn.hand.down=false}
+document.getElementById('tomenu').addEventListener('click',()=>{sfxClick();gotoMenu()});
+// Update popup: show once per new version
+const updEl=document.getElementById('update');
+document.getElementById('u-ok').addEventListener('click',()=>{sfxClick();updEl.classList.add('hidden');try{localStorage.setItem('hr_ver',VERSION)}catch(e){}});
+(function(){let seen='';try{seen=localStorage.getItem('hr_ver')||''}catch(e){}if(seen!==VERSION)updEl.classList.remove('hidden')})();
 
 // ================= Loop =================
 // attract mode population
