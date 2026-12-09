@@ -34,6 +34,15 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #u-list div{padding:3px 0 3px 22px;position:relative}
 #u-list div::before{content:"\25B8";position:absolute;left:4px;color:#ff5b3a}
 #update .btn{width:100%;font-size:18px;padding:13px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.srow.col{flex-direction:column;align-items:stretch;gap:9px}
+.srow label{font-size:15px;font-weight:700;color:#e8eef5;white-space:nowrap}
+.srow input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:5px;background:rgba(255,255,255,.18);outline:none}
+.srow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#ffd23f;border:2px solid #a0600a;cursor:pointer}
+.srow input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#ffd23f;border:2px solid #a0600a;cursor:pointer}
+#s-langtog{display:flex;gap:10px}#s-langtog .lang{flex:1}
+#settings .btn{width:100%;font-size:18px;padding:13px;margin-top:18px}
+#settings .card{max-width:420px}
 #langtog{display:flex;gap:10px;margin-top:4px}
 .lang{appearance:none;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:700;padding:9px 20px;border-radius:12px;cursor:pointer}
 .lang.on{border-color:#ffd23f;background:rgba(255,210,63,.2);color:#ffd23f}
@@ -47,6 +56,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   <div class="sub" id="m-sub"></div>
   <div id="langtog"><button class="lang" data-l="de">Deutsch</button><button class="lang" data-l="en">English</button></div>
   <button class="btn" id="play"></button>
+  <button class="btn sec" id="m-settings"></button>
   <div id="best"></div>
   <div class="help" id="m-help"></div>
   <div id="ver"></div>
@@ -54,6 +64,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="pause" class="ov hidden">
   <div class="logo" id="p-title" style="font-size:56px"></div>
   <button class="btn" id="resume"></button>
+  <button class="btn sec" id="p-settings"></button>
   <button class="btn sec" id="tomenu"></button>
   <button class="btn sec" id="restart"></button>
 </div>
@@ -62,6 +73,15 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
     <div class="uh" id="u-title"></div>
     <div id="u-list"></div>
     <button class="btn" id="u-ok"></button>
+  </div>
+</div>
+<div id="settings" class="ov hidden">
+  <div class="card">
+    <div class="uh" id="s-title"></div>
+    <div class="srow"><label id="s-vol-l"></label><input type="range" id="s-vol" min="0" max="100" value="100"></div>
+    <div class="srow"><label id="s-steer-l"></label><input type="range" id="s-steer" min="60" max="180" value="100"></div>
+    <div class="srow col"><label id="s-lang-l"></label><div id="s-langtog"><button class="lang" data-l="de">Deutsch</button><button class="lang" data-l="en">English</button></div></div>
+    <button class="btn" id="s-ok"></button>
   </div>
 </div>
 <script>
@@ -102,23 +122,27 @@ const LANG={
   mDelivery:'Eilige Lieferung',tPickup:'Hol das Paket ab',mGolden:'Der goldene Weserblitz',tSteal:'Klau den goldenen Sportwagen',mRally:'Kurier-Rallye',mHot:'Hei\u00dfe Ware',tLose:'H\u00e4ng die Polizei ab!',
   newJob:'NEUER AUFTRAG',jobDone:'AUFTRAG ERF\u00dcLLT!',jobFailedBig:'AUFTRAG GESCHEITERT',jobFailed:'Auftrag gescheitert',outOfTime:'Zeit abgelaufen',tDeliver:'Liefere das Paket ab',pickedUp:'Paket eingesammelt!',carWrecked:'Der Wagen ist Schrott',toGarage:'Bring ihn in die Garage',alarm:'Alarmanlage!',getBack:'Steig wieder in den Wagen!',cp:'Checkpoint',goBooth:'Geh zu einer gelben \u260e Telefonzelle',onFire:'Raus hier, der Wagen brennt!',lostPolice:'Polizei abgeh\u00e4ngt!',
   lblDrop:'Ziel',lblPackage:'Paket',lblCar:'Wagen',lblGarage:'Garage',balance:'Dein Konto: $',welcome:'WILLKOMMEN',welcomeSub:'in der Hafenstadt',inb:'EIN',outb:'AUS',drift:'DRIFT',sprint:'SPRINT',rev:'ZUR\u00dcCK',speed:'km/h',hMove:'BEWEGEN',hGas:'GAS',hSteer:'LENKEN',
-  cc:{compact:'Kleinwagen',limo:'Limousine',sport:'Sportwagen',van:'Transporter',taxi:'Taxi',police:'Polizei'}},
+  cc:{compact:'Kleinwagen',limo:'Limousine',sport:'Sportwagen',van:'Transporter',taxi:'Taxi',police:'Polizei'},
+  mTaxi:'Taxi-Fahrt',tTaxiCar:'Steig in ein Auto',tTaxiPick:'Hol den Fahrgast ab',tTaxiDrive:'Bring den Fahrgast ans Ziel',pickedFare:'Fahrgast eingestiegen!',mWreck:'Zielwagen schrotten',tWreck:'Zerst\u00f6re den markierten Wagen',wreckDone:'Wagen zerst\u00f6rt!',lblFare:'Fahrgast',lblWreck:'Ziel'},
  en:{sub:'Top-down crime action in a harbour city: jack cars, run jobs, escape the police.',play:'PLAY',paused:'PAUSED',resume:'RESUME',newgame:'NEW GAME (reset $)',
   help:'<b>On foot:</b> left stick = walk \u00b7 <b>IN</b> = jack a car.<br><b>In a car:</b> left stick = gas (up) / reverse (down) \u00b7 right stick = steer \u00b7 <b>DRIFT</b> = handbrake \u00b7 <b>OUT</b> = get out.<br><b>Keyboard:</b> arrows/WASD \u00b7 space = handbrake \u00b7 E = in/out \u00b7 P = pause.<br>Yellow <b>\u260e phone booths</b> give you jobs.',
   wanted:'Wanted level',wasted:'WASTED!',hospital:'Hospital: \u2212$250',busted:'BUSTED!',bail:'Bail: \u2212$500',jacked:'Car jacked!',tooFast:'Too fast to get out!',
   mDelivery:'Rush Delivery',tPickup:'Pick up the package',mGolden:'The Golden Streak',tSteal:'Steal the golden sports car',mRally:'Courier Rally',mHot:'Hot Cargo',tLose:'Lose the police!',
   newJob:'NEW JOB',jobDone:'JOB DONE!',jobFailedBig:'JOB FAILED',jobFailed:'Job failed',outOfTime:'Out of time',tDeliver:'Deliver the package',pickedUp:'Package picked up!',carWrecked:'The car is wrecked',toGarage:'Get it to the garage',alarm:'Car alarm!',getBack:'Get back in the car!',cp:'Checkpoint',goBooth:'Go to a yellow \u260e phone booth',onFire:'Get out, the car is on fire!',lostPolice:'Lost the police!',
   lblDrop:'Drop',lblPackage:'Package',lblCar:'Car',lblGarage:'Garage',balance:'Your balance: $',welcome:'WELCOME',welcomeSub:'to the harbour city',inb:'IN',outb:'OUT',drift:'DRIFT',sprint:'SPRINT',rev:'REV',speed:'mph',hMove:'MOVE',hGas:'GAS',hSteer:'STEER',
-  cc:{compact:'Compact',limo:'Sedan',sport:'Sports car',van:'Van',taxi:'Taxi',police:'Police'}}
+  cc:{compact:'Compact',limo:'Sedan',sport:'Sports car',van:'Van',taxi:'Taxi',police:'Police'},
+  mTaxi:'Taxi Fare',tTaxiCar:'Get in a car',tTaxiPick:'Pick up the passenger',tTaxiDrive:'Take the passenger to the drop-off',pickedFare:'Passenger on board!',mWreck:'Wreck the target',tWreck:'Destroy the marked car',wreckDone:'Target destroyed!',lblFare:'Fare',lblWreck:'Target'}
 };
 function T(k){return LANG[lang][k]}
 function NF(n){return n.toLocaleString(lang==='de'?'de-DE':'en-US')}
-const VERSION='1.3';
-const UILANG={de:{umenu:'ZURÜCK ZUM MENÜ',uok:'LOS GEHT’S',unew:'Neu in Version '},en:{umenu:'BACK TO MENU',uok:'LET’S GO',unew:'New in version '}};
+const VERSION='1.4';
+const UILANG={
+ de:{umenu:'ZURÜCK ZUM MENÜ',uok:'LOS GEHT’S',unew:'Neu in Version ',settings:'EINSTELLUNGEN',sett:'⚙️ Einstellungen',volume:'Lautstärke',language:'Sprache',steering:'Lenkempfindlichkeit',close:'FERTIG'},
+ en:{umenu:'BACK TO MENU',uok:'LET’S GO',unew:'New in version ',settings:'SETTINGS',sett:'⚙️ Settings',volume:'Volume',language:'Language',steering:'Steering sensitivity',close:'DONE'}};
 function U(k){return UILANG[lang][k]}
 const CHANGELOG={
- de:['Zwei Joysticks: links Gas &amp; rückwärts, rechts lenken','Mehr Soundeffekte (Motorstart, Münzen, Warnton)','Polizei weniger aggressiv – mehr Zeit zur Flucht','„Zurück zum Menü“ im Pause-Fenster','Dieses „Was ist neu“-Fenster'],
- en:['Two joysticks: left = gas &amp; reverse, right = steer','More sound effects (engine start, coins, warning)','Police less aggressive – more time to escape','“Back to menu” in the pause screen','This “what’s new” window']};
+ de:['Einstellungen: Lautstärke, Sprache, Lenkempfindlichkeit','Zwei neue Aufträge: Taxi-Fahrt &amp; Zielwagen schrotten','Kleinere Verbesserungen'],
+ en:['Settings: volume, language, steering sensitivity','Two new jobs: taxi fare &amp; wreck a target car','Minor improvements']};
 
 // ================= Textures =================
 function tex(size,base,fn){const c=mkCanvas(size,size),g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,size,size);fn(g,size);return ctx.createPattern(c,'repeat')}
@@ -278,11 +302,13 @@ function circlePush(x,y,r){
 }
 
 // ================= Audio =================
-let AC=null,master,engOsc,engOsc2,engGain,engFilt,sirenOsc,sirenGain,noiseBuf,skidGain,muted=false;
-try{muted=localStorage.getItem('hr_muted')==='1'}catch(e){}
+let AC=null,master,engOsc,engOsc2,engGain,engFilt,sirenOsc,sirenGain,noiseBuf,skidGain,muted=false,vol=1,steerMul=1;
+try{muted=localStorage.getItem('hr_muted')==='1';const sv=parseFloat(localStorage.getItem('hr_vol'));if(sv>=0&&sv<=1)vol=sv;const ss=parseFloat(localStorage.getItem('hr_steer'));if(ss>=.6&&ss<=1.8)steerMul=ss}catch(e){}
+function masterVol(){return muted?0:.78*vol}
+function applyVolume(){if(master)master.gain.value=masterVol()}
 function audioInit(){
   if(AC){if(AC.state==='suspended')AC.resume();return}
-  try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.55;master.connect(AC.destination);
+  try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=masterVol();master.connect(AC.destination);
     engOsc=AC.createOscillator();engOsc.type='sawtooth';engOsc2=AC.createOscillator();engOsc2.type='square';engFilt=AC.createBiquadFilter();engFilt.type='lowpass';engFilt.frequency.value=380;engGain=AC.createGain();engGain.gain.value=0;
     engOsc.connect(engFilt);engOsc2.connect(engFilt);engFilt.connect(engGain);engGain.connect(master);engOsc.start();engOsc2.start();
     sirenOsc=AC.createOscillator();sirenOsc.type='square';const sf=AC.createBiquadFilter();sf.type='lowpass';sf.frequency.value=1700;sirenGain=AC.createGain();sirenGain.gain.value=0;sirenOsc.connect(sf);sf.connect(sirenGain);sirenGain.connect(master);sirenOsc.start();
@@ -294,7 +320,7 @@ function sfxNoise(dur,vol,freq){if(!AC||muted)return;const s=AC.createBufferSour
 function sfxTone(notes,type,vol){if(!AC||muted)return;let t=AC.currentTime;for(const [f,d] of notes){const o=AC.createOscillator();o.type=type||'square';o.frequency.value=f;const g=AC.createGain();g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d);t+=d*.8}}
 let crashCD=0;
 function sfxCrash(v){if(crashCD>0)return;crashCD=.12;sfxNoise(.25+v*.3,Math.min(.5,.12+v*.4),900+v*1200)}
-function setMuted(m){muted=m;try{localStorage.setItem('hr_muted',m?'1':'0')}catch(e){}if(master)master.gain.value=m?0:.55}
+function setMuted(m){muted=m;try{localStorage.setItem('hr_muted',m?'1':'0')}catch(e){}applyVolume()}
 function sfxClick(){sfxTone([[520,.05],[720,.05]],'square',.05)}
 function sfxEngStart(){if(!AC||muted)return;const t=AC.currentTime;sfxNoise(.18,.28,1200);const o=AC.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(55,t);o.frequency.exponentialRampToValueAtTime(130,t+.35);const g=AC.createGain();g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g);g.connect(master);o.start(t);o.stop(t+.42)}
 function sfxCoin(){sfxTone([[1047,.07],[1397,.12]],'triangle',.08)}
@@ -500,7 +526,7 @@ function playerCarInput(c){
   if(up||dn||l||r){th=(up?1:0)-(dn?1:0);st=(r?1:0)-(l?1:0)}
   else{const vL=joyVecOf(joyL),vR=joyVecOf(joyR);
     if(vL)th=clamp(-vL.vy*1.25,-1,1);
-    if(vR)st=clamp(vR.vx*1.25,-1,1);}
+    if(vR)st=clamp(vR.vx*1.25*steerMul,-1,1);}
   c.throttle=th;c.steer=st;c.hand=hand;
 }
 
@@ -541,7 +567,7 @@ function aiIdle(c){c.throttle=c.vf>5?-.6:0;c.steer=0;c.hand=false}
 // ================= Missions =================
 function randSidewalk(from,minD,maxD){let last=null;for(let n=0;n<80;n++){const i=ri(0,NB-1),j=ri(0,NB-1),[x,y]=ringPos(ringOf(i,j),rr(0,1920));last={x,y};const d=Math.hypot(x-from.x,y-from.y);if(d>=minD&&d<=maxD)return last}return last}
 function startMission(){
-  const f=focus(),types=['delivery','steal','race','heat'].filter(t=>t!==lastMType),type=pick(types);lastMType=type;
+  const f=focus(),types=['delivery','steal','race','heat','taxi','wreck'].filter(t=>t!==lastMType),type=pick(types);lastMType=type;
   if(type==='delivery'){const p=randSidewalk(f,900,1800),d=randSidewalk(p,1300,2500);mission={type,title:T('mDelivery'),stage:0,pts:[p,d],time:0,reward:Math.round((450+dist(p,d)*.35)/50)*50,text:T('tPickup')}}
   else if(type==='steal'){const spots=parkSpots.filter(s=>{const d=Math.hypot(s.x-f.x,s.y-f.y);return d>800&&d<2400});const s=spots.length?pick(spots):pick(parkSpots);
     for(let i=cars.length-1;i>=0;i--){const c=cars[i];if(c!==P.car&&Math.hypot(c.x-s.x,c.y-s.y)<40)cars.splice(i,1)}
@@ -549,6 +575,8 @@ function startMission(){
   else if(type==='race'){let ci=clamp(Math.round((f.x-64)/BLOCK),0,NB),cj=clamp(Math.round((f.y-64)/BLOCK),0,NB),pd=null;const pts=[];let len=0,prev={x:f.x,y:f.y};
     for(let n=0;n<6;n++){const opts=[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>{const s=2;const ni=ci+d[0]*s,nj=cj+d[1]*s;return ni>=0&&nj>=0&&ni<=NB&&nj<=NB&&!(pd&&d[0]===-pd[0]&&d[1]===-pd[1])});const d=pick(opts);ci+=d[0]*2;cj+=d[1]*2;pd=d;const p=interPos(ci,cj);pts.push(p);len+=dist(prev,p);prev=p}
     mission={type,title:T('mRally'),stage:0,pts,time:len/235+12,reward:1300,text:T('cp')+' 1/6'}}
+  else if(type==='taxi'){const pu=randSidewalk(f,700,1700),dr=randSidewalk(pu,1200,2600);mission={type,title:T('mTaxi'),stage:0,pts:[pu,dr],time:0,reward:Math.round((400+dist(pu,dr)*.4)/50)*50,text:P.mode==='car'?T('tTaxiPick'):T('tTaxiCar')}}
+  else if(type==='wreck'){const c=spawnTraffic(f,900,1700,pick(['sport','limo']))||spawnTraffic(f,400,2600,'sport');if(c){c.color='#19c7e0';c.spr=getSprite(c.type,c.color);c.mission=true;c.ai.cruise=175;mission={type,title:T('mWreck'),stage:0,car:c,time:55,reward:1500,text:T('tWreck')}}else{mission={type,title:T('mHot'),stage:0,time:0,reward:1100,text:T('tLose')};setTimeout(()=>addWanted(3),600);lastMType='heat'}}
   else{mission={type,title:T('mHot'),stage:0,time:0,reward:1100,text:T('tLose')};setTimeout(()=>addWanted(3),600)}
   showBig(T('newJob'),mission.title,'#ffd23f');sfxTone([[660,.1],[880,.1],[660,.1],[880,.18]],'square',.06);
 }
@@ -558,6 +586,8 @@ function missionTarget(){const m=mission;if(!m)return null;
   if(m.type==='delivery')return{...m.pts[m.stage],label:m.stage?T('lblDrop'):T('lblPackage')};
   if(m.type==='steal')return m.stage===0||P.car!==m.car?{x:m.car.x,y:m.car.y,label:T('lblCar'),car:true}:{x:GARAGE.x,y:GARAGE.y,label:T('lblGarage')};
   if(m.type==='race')return{...m.pts[m.stage],label:'CP '+(m.stage+1),r:70};
+  if(m.type==='taxi')return{...m.pts[m.stage],label:m.stage?T('lblDrop'):T('lblFare')};
+  if(m.type==='wreck')return{x:m.car.x,y:m.car.y,label:T('lblWreck'),car:true};
   return null}
 function updateMission(dt){
   if(!mission){if(boothCD>0)boothCD-=dt;else if(!P.dead){const f=focus();for(const b of booths)if(Math.hypot(f.x-b.x,f.y-b.y)<52){startMission();break}}return}
@@ -570,6 +600,11 @@ function updateMission(dt){
     if(m.stage===1&&P.car===c&&dist(c,GARAGE)<60&&c.speed<120){const bonus=Math.round(c.hp)*8;exitCar();P.x=GARAGE.x-90;P.y=GARAGE.y;const i=cars.indexOf(c);if(i>=0)cars.splice(i,1);for(let k=0;k<14;k++)part('smoke',c.x,c.y,rr(-50,50),rr(-50,50),1,10,20,'#ddd');completeMission(bonus)}}
   else if(m.type==='race'){const t=m.pts[m.stage];if(dist(f,t)<75){m.stage++;sfxTone([[988,.08],[1319,.14]],'triangle',.1);m.time+=2;if(m.stage>=m.pts.length)completeMission();else m.text=T('cp')+' '+(m.stage+1)+'/'+m.pts.length}}
   else if(m.type==='heat'){if(m.stage===0&&wanted>0)m.stage=1;if(m.stage===1&&wanted===0)completeMission()}
+  else if(m.type==='taxi'){const t=m.pts[m.stage];
+    if(P.mode!=='car'){m.text=T('tTaxiCar')}
+    else if(dist(f,t)<48){if(m.stage===0){m.stage=1;m.time=dist(m.pts[0],m.pts[1])/230+24;m.text=T('tTaxiDrive');toast(T('pickedFare'),'#ffd23f');sfxTone([[700,.08],[950,.12]],'triangle',.1)}else completeMission()}
+    else m.text=m.stage?T('tTaxiDrive'):T('tTaxiPick')}
+  else if(m.type==='wreck'){const c=m.car;if(c.hp<=0||c.wreck){const bonus=Math.max(0,Math.round(m.time))*6;toast(T('wreckDone'),'#ffd23f');completeMission(bonus)}}
 }
 
 // ================= Update =================
@@ -969,6 +1004,14 @@ function applyLang(){
   document.getElementById('u-title').textContent=U('unew')+VERSION;
   document.getElementById('u-ok').textContent=U('uok');
   document.getElementById('u-list').innerHTML=CHANGELOG[lang].map(x=>'<div>'+x+'</div>').join('');
+  document.getElementById('m-settings').textContent=U('sett');
+  document.getElementById('p-settings').textContent=U('sett');
+  document.getElementById('s-title').textContent=U('settings');
+  document.getElementById('s-vol-l').textContent=U('volume');
+  document.getElementById('s-steer-l').textContent=U('steering');
+  document.getElementById('s-lang-l').textContent=U('language');
+  document.getElementById('s-ok').textContent=U('close');
+  for(const b of document.querySelectorAll('#s-langtog .lang'))b.classList.toggle('on',b.dataset.l===lang);
   for(const b of document.querySelectorAll('.lang'))b.classList.toggle('on',b.dataset.l===lang);
   updateBest();
 }
@@ -981,6 +1024,17 @@ document.getElementById('resume').addEventListener('click',()=>{audioInit();sfxC
 document.getElementById('restart').addEventListener('click',()=>{audioInit();sfxClick();money=0;shownMoney=0;save();setPause(false);newGame()});
 function gotoMenu(){save();paused=false;pauseEl.classList.add('hidden');state='menu';menuEl.classList.remove('hidden');updateBest();joyL.active=joyR.active=false;btn.act.down=btn.hand.down=false}
 document.getElementById('tomenu').addEventListener('click',()=>{sfxClick();gotoMenu()});
+// Settings
+const setEl=document.getElementById('settings'),sVol=document.getElementById('s-vol'),sSteer=document.getElementById('s-steer');
+function openSettings(){audioInit();sfxClick();sVol.value=Math.round(vol*100);sSteer.value=Math.round(steerMul*100);applyLang();setEl.classList.remove('hidden')}
+function closeSettings(){sfxClick();setEl.classList.add('hidden')}
+document.getElementById('m-settings').addEventListener('click',openSettings);
+document.getElementById('p-settings').addEventListener('click',openSettings);
+document.getElementById('s-ok').addEventListener('click',closeSettings);
+sVol.addEventListener('input',()=>{vol=sVol.value/100;applyVolume();try{localStorage.setItem('hr_vol',vol)}catch(e){}});
+sVol.addEventListener('change',()=>sfxCoin());
+sSteer.addEventListener('input',()=>{steerMul=sSteer.value/100;try{localStorage.setItem('hr_steer',steerMul)}catch(e){}});
+for(const b of document.querySelectorAll('#s-langtog .lang'))b.addEventListener('click',()=>{sfxClick();setLang(b.dataset.l)});
 // Update popup: show once per new version
 const updEl=document.getElementById('update');
 document.getElementById('u-ok').addEventListener('click',()=>{sfxClick();updEl.classList.add('hidden');try{localStorage.setItem('hr_ver',VERSION)}catch(e){}});
