@@ -1,11 +1,15 @@
 # Port Rush
 
-Top-Down-Gangster-Action im Stil der klassischen 2D-Open-City-Spiele – als Web-Spiel fürs iPhone.
+Top-Down-Gangster-Action in einer Hafenstadt – Web-Spiel fürs iPhone (Deutsch/Englisch).
 
-- Hafenstadt mit 3D-Perspektive-Gebäuden, Tag-/Nacht-Wechsel
-- Autos klauen, driften, Polizeijagden mit bis zu 4 Fahndungssternen
-- Aufträge über die gelben ☎-Telefonzellen
+**Version 2.0**
 
-**Steuerung:** Touch-Stick links, Knöpfe EIN/AUS, DRIFT/SPRINT, ZURÜCK · Tastatur: Pfeile/WASD, Leertaste, E, P
+- Fahrphysik mit echter Lenkung, Steuerung mit 2 Sticks oder 1 Stick
+- Stadtteile: Hafen (Container, Kräne), Altstadt, Industriegebiet, Innenstadt
+- Autos, Motorräder und Boote
+- Aufträge an den gelben ☎-Telefonzellen, Story mit Kapitän Jansen (roter Stern)
+- Stunt-Rampen, Lackiererei, kaufbare Geschäfte mit Einnahmen
+- Autoradio mit 3 Sendern, Erfolge und Statistik
+- Polizei mit Fahndungsstufen, Tag/Nacht, Regen, Möwen, Schiffe
 
-Einfach `index.html` im Browser öffnen.
+`index.html` ist die spielbare (verschleierte) Version, `src/game.src.html` die lesbare Quelle.
