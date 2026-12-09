@@ -1,0 +1,99 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- Night harbour backdrop -->
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1a2740"/>
+    <stop offset=".5" stop-color="#13243a"/>
+    <stop offset="1" stop-color="#0c1824"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="38%" r="60%">
+    <stop offset="0" stop-color="#ffb21f" stop-opacity=".30"/>
+    <stop offset=".55" stop-color="#ff5b3a" stop-opacity=".10"/>
+    <stop offset="1" stop-color="#ff5b3a" stop-opacity="0"/>
+  </radialGradient>
+  <!-- Glass tile -->
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
+    <stop offset=".45" stop-color="#ffffff" stop-opacity=".06"/>
+    <stop offset="1" stop-color="#2a3a52" stop-opacity=".30"/>
+  </linearGradient>
+  <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a3f48"/>
+    <stop offset="1" stop-color="#2a2e36"/>
+  </linearGradient>
+  <!-- Car body -->
+  <linearGradient id="carbody" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#b5470f"/>
+    <stop offset=".18" stop-color="#ff7a2a"/>
+    <stop offset=".5" stop-color="#ffd23f"/>
+    <stop offset=".82" stop-color="#ff7a2a"/>
+    <stop offset="1" stop-color="#b5470f"/>
+  </linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="9"/>
+  </filter>
+  <clipPath id="tileclip"><rect x="150" y="150" width="724" height="724" rx="190"/></clipPath>
+</defs>
+
+<!-- Full-bleed background (iOS applies its own rounding) -->
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<rect width="1024" height="1024" fill="url(#glow)"/>
+
+<!-- Liquid-glass tile -->
+<g clip-path="url(#tileclip)">
+  <rect x="150" y="150" width="724" height="724" fill="#16263c"/>
+  <!-- road running diagonally -->
+  <g transform="rotate(-24 512 512)">
+    <rect x="300" y="-120" width="424" height="1300" fill="url(#road)"/>
+    <g fill="#f2c31b">
+      <rect x="497" y="-120" width="30" height="150" rx="12"/>
+      <rect x="497" y="110" width="30" height="150" rx="12"/>
+      <rect x="497" y="340" width="30" height="150" rx="12"/>
+      <rect x="497" y="570" width="30" height="150" rx="12"/>
+      <rect x="497" y="800" width="30" height="150" rx="12"/>
+      <rect x="497" y="1030" width="30" height="150" rx="12"/>
+    </g>
+    <!-- skid marks -->
+    <g stroke="#111" stroke-width="14" stroke-linecap="round" opacity=".45" fill="none">
+      <path d="M430 760 q10 90 60 150"/>
+      <path d="M560 760 q10 90 60 150"/>
+    </g>
+  </g>
+
+  <!-- Top-down sports car -->
+  <g transform="rotate(-24 512 512)">
+    <ellipse cx="520" cy="560" rx="150" ry="250" fill="#000" opacity=".28" filter="url(#soft)"/>
+    <g transform="translate(512 500)">
+      <!-- body -->
+      <rect x="-118" y="-215" width="236" height="430" rx="78" fill="url(#carbody)" stroke="#5a1f05" stroke-width="6"/>
+      <!-- cabin / windscreen -->
+      <path d="M-86 -70 L86 -70 L70 60 L-70 60 Z" fill="#16222f"/>
+      <path d="M-82 -62 L82 -62 L70 -8 L-70 -8 Z" fill="#5d84a8"/>
+      <path d="M-70 70 L70 70 L58 150 L-58 150 Z" fill="#20303f"/>
+      <!-- hood stripe -->
+      <rect x="-14" y="-205" width="28" height="150" rx="10" fill="#b5470f" opacity=".8"/>
+      <!-- headlights -->
+      <rect x="-104" y="-214" width="40" height="26" rx="10" fill="#fff6cf"/>
+      <rect x="64" y="-214" width="40" height="26" rx="10" fill="#fff6cf"/>
+      <!-- taillights -->
+      <rect x="-104" y="190" width="40" height="22" rx="9" fill="#ff3030"/>
+      <rect x="64" y="190" width="40" height="22" rx="9" fill="#ff3030"/>
+      <!-- glossy sheen -->
+      <path d="M-118 -215 q0 -0 78 0 L30 -70 q-70 0 -84 10 Z" fill="url(#sheen)" opacity=".5"/>
+    </g>
+  </g>
+
+  <!-- glass surface sheen over the whole tile -->
+  <rect x="150" y="150" width="724" height="724" fill="url(#glass)"/>
+  <path d="M150 150 H874 V470 Q512 330 150 500 Z" fill="#ffffff" opacity=".12"/>
+  <ellipse cx="330" cy="300" rx="230" ry="120" fill="#ffffff" opacity=".10" filter="url(#soft)"/>
+</g>
+
+<!-- Glass rim / edge light -->
+<rect x="150" y="150" width="724" height="724" rx="190" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/>
+<rect x="153" y="153" width="718" height="718" rx="187" fill="none" stroke="#000000" stroke-opacity=".25" stroke-width="2"/>
+</svg>
