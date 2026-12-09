@@ -81,18 +81,18 @@ function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.heig
 let lang='de';try{const sl=localStorage.getItem('hr_lang');if(sl==='de'||sl==='en')lang=sl}catch(e){}
 const LANG={
  de:{sub:'Gangster-Action von oben in einer Hafenstadt: Autos knacken, Auftr\u00e4ge erledigen, der Polizei entkommen.',play:'SPIELEN',paused:'PAUSE',resume:'WEITER',newgame:'NEUES SPIEL ($ zur\u00fccksetzen)',
-  help:'<b>Touch:</b> linke Bildschirmh\u00e4lfte = Stick zum Laufen &amp; Lenken \u00b7 <b>EIN/AUS</b> = Auto klauen/aussteigen \u00b7 <b>DRIFT</b> = Handbremse \u00b7 <b>ZUR\u00dcCK</b> = r\u00fcckw\u00e4rts<br><b>Tastatur:</b> Pfeile/WASD \u00b7 Leertaste = Handbremse \u00b7 E = Ein/Aus \u00b7 P = Pause<br>Gelbe <b>\u260e Telefonzellen</b> geben dir Auftr\u00e4ge.',
+  help:'<b>Zu Fu\u00df:</b> linker Stick = laufen \u00b7 <b>EIN</b> = Auto klauen.<br><b>Im Auto:</b> linker Stick = Gas (hoch) / R\u00fcckw\u00e4rts (runter) \u00b7 rechter Stick = lenken \u00b7 <b>DRIFT</b> = Handbremse \u00b7 <b>AUS</b> = aussteigen.<br><b>Tastatur:</b> Pfeile/WASD \u00b7 Leertaste = Handbremse \u00b7 E = Ein/Aus \u00b7 P = Pause.<br>Gelbe <b>\u260e Telefonzellen</b> geben dir Auftr\u00e4ge.',
   wanted:'Fahndungsstufe',wasted:'ERLEDIGT!',hospital:'Krankenhaus: \u2212$250',busted:'VERHAFTET!',bail:'Kaution: \u2212$500',jacked:'Auto geknackt!',tooFast:'Zu schnell zum Aussteigen!',
   mDelivery:'Eilige Lieferung',tPickup:'Hol das Paket ab',mGolden:'Der goldene Weserblitz',tSteal:'Klau den goldenen Sportwagen',mRally:'Kurier-Rallye',mHot:'Hei\u00dfe Ware',tLose:'H\u00e4ng die Polizei ab!',
   newJob:'NEUER AUFTRAG',jobDone:'AUFTRAG ERF\u00dcLLT!',jobFailedBig:'AUFTRAG GESCHEITERT',jobFailed:'Auftrag gescheitert',outOfTime:'Zeit abgelaufen',tDeliver:'Liefere das Paket ab',pickedUp:'Paket eingesammelt!',carWrecked:'Der Wagen ist Schrott',toGarage:'Bring ihn in die Garage',alarm:'Alarmanlage!',getBack:'Steig wieder in den Wagen!',cp:'Checkpoint',goBooth:'Geh zu einer gelben \u260e Telefonzelle',onFire:'Raus hier, der Wagen brennt!',lostPolice:'Polizei abgeh\u00e4ngt!',
-  lblDrop:'Ziel',lblPackage:'Paket',lblCar:'Wagen',lblGarage:'Garage',balance:'Dein Konto: $',welcome:'WILLKOMMEN',welcomeSub:'in der Hafenstadt',inb:'EIN',outb:'AUS',drift:'DRIFT',sprint:'SPRINT',rev:'ZUR\u00dcCK',speed:'km/h',
+  lblDrop:'Ziel',lblPackage:'Paket',lblCar:'Wagen',lblGarage:'Garage',balance:'Dein Konto: $',welcome:'WILLKOMMEN',welcomeSub:'in der Hafenstadt',inb:'EIN',outb:'AUS',drift:'DRIFT',sprint:'SPRINT',rev:'ZUR\u00dcCK',speed:'km/h',hMove:'BEWEGEN',hGas:'GAS',hSteer:'LENKEN',
   cc:{compact:'Kleinwagen',limo:'Limousine',sport:'Sportwagen',van:'Transporter',taxi:'Taxi',police:'Polizei'}},
  en:{sub:'Top-down crime action in a harbour city: jack cars, run jobs, escape the police.',play:'PLAY',paused:'PAUSED',resume:'RESUME',newgame:'NEW GAME (reset $)',
-  help:'<b>Touch:</b> left half of screen = stick to walk &amp; steer \u00b7 <b>IN/OUT</b> = jack car / get out \u00b7 <b>DRIFT</b> = handbrake \u00b7 <b>REV</b> = reverse<br><b>Keyboard:</b> arrows/WASD \u00b7 space = handbrake \u00b7 E = in/out \u00b7 P = pause<br>Yellow <b>\u260e phone booths</b> give you jobs.',
+  help:'<b>On foot:</b> left stick = walk \u00b7 <b>IN</b> = jack a car.<br><b>In a car:</b> left stick = gas (up) / reverse (down) \u00b7 right stick = steer \u00b7 <b>DRIFT</b> = handbrake \u00b7 <b>OUT</b> = get out.<br><b>Keyboard:</b> arrows/WASD \u00b7 space = handbrake \u00b7 E = in/out \u00b7 P = pause.<br>Yellow <b>\u260e phone booths</b> give you jobs.',
   wanted:'Wanted level',wasted:'WASTED!',hospital:'Hospital: \u2212$250',busted:'BUSTED!',bail:'Bail: \u2212$500',jacked:'Car jacked!',tooFast:'Too fast to get out!',
   mDelivery:'Rush Delivery',tPickup:'Pick up the package',mGolden:'The Golden Streak',tSteal:'Steal the golden sports car',mRally:'Courier Rally',mHot:'Hot Cargo',tLose:'Lose the police!',
   newJob:'NEW JOB',jobDone:'JOB DONE!',jobFailedBig:'JOB FAILED',jobFailed:'Job failed',outOfTime:'Out of time',tDeliver:'Deliver the package',pickedUp:'Package picked up!',carWrecked:'The car is wrecked',toGarage:'Get it to the garage',alarm:'Car alarm!',getBack:'Get back in the car!',cp:'Checkpoint',goBooth:'Go to a yellow \u260e phone booth',onFire:'Get out, the car is on fire!',lostPolice:'Lost the police!',
-  lblDrop:'Drop',lblPackage:'Package',lblCar:'Car',lblGarage:'Garage',balance:'Your balance: $',welcome:'WELCOME',welcomeSub:'to the harbour city',inb:'IN',outb:'OUT',drift:'DRIFT',sprint:'SPRINT',rev:'REV',speed:'mph',
+  lblDrop:'Drop',lblPackage:'Package',lblCar:'Car',lblGarage:'Garage',balance:'Your balance: $',welcome:'WELCOME',welcomeSub:'to the harbour city',inb:'IN',outb:'OUT',drift:'DRIFT',sprint:'SPRINT',rev:'REV',speed:'mph',hMove:'MOVE',hGas:'GAS',hSteer:'STEER',
   cc:{compact:'Compact',limo:'Sedan',sport:'Sports car',van:'Van',taxi:'Taxi',police:'Police'}}
 };
 function T(k){return LANG[lang][k]}
@@ -273,6 +273,12 @@ function sfxTone(notes,type,vol){if(!AC||muted)return;let t=AC.currentTime;for(c
 let crashCD=0;
 function sfxCrash(v){if(crashCD>0)return;crashCD=.12;sfxNoise(.25+v*.3,Math.min(.5,.12+v*.4),900+v*1200)}
 function setMuted(m){muted=m;try{localStorage.setItem('hr_muted',m?'1':'0')}catch(e){}if(master)master.gain.value=m?0:.55}
+function sfxClick(){sfxTone([[520,.05],[720,.05]],'square',.05)}
+function sfxEngStart(){if(!AC||muted)return;const t=AC.currentTime;sfxNoise(.18,.28,1200);const o=AC.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(55,t);o.frequency.exponentialRampToValueAtTime(130,t+.35);const g=AC.createGain();g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g);g.connect(master);o.start(t);o.stop(t+.42)}
+function sfxCoin(){sfxTone([[1047,.07],[1397,.12]],'triangle',.08)}
+function sfxHorn(){sfxTone([[300,.14],[380,.16]],'sawtooth',.05)}
+function sfxBeep(){sfxTone([[1500,.06]],'square',.05)}
+let burnBeepT=0;
 
 // ================= State =================
 let state='menu',paused=false,time=0,dayT=.33,shake=0;
@@ -419,8 +425,9 @@ function updatePed(p,dt){
 
 // ================= Player =================
 const keys={};
-const joy={active:false,id:-1,bx:0,by:0,x:0,y:0};
-function joyVec(){if(!joy.active)return null;const dx=joy.x-joy.bx,dy=joy.y-joy.by,m=Math.hypot(dx,dy);if(m<8)return null;return{a:Math.atan2(dy,dx),m:Math.min(1,m/55),dx:dx/m,dy:dy/m}}
+const joyL={active:false,id:-1,bx:0,by:0,x:0,y:0},joyR={active:false,id:-1,bx:0,by:0,x:0,y:0};
+function joyVecOf(j){if(!j.active)return null;const dx=j.x-j.bx,dy=j.y-j.by,m=Math.hypot(dx,dy);if(m<8)return null;return{a:Math.atan2(dy,dx),m:Math.min(1,m/55),dx:dx/m,dy:dy/m,vx:(j.x-j.bx)/55,vy:(j.y-j.by)/55}}
+function joyVec(){return joyVecOf(joyL)}
 function hurtPlayer(n){if(P.dead)return;P.hp-=n;if(P.hp<=0){P.hp=0;killPlayer('wasted')}}
 function killPlayer(kind){
   if(P.dead)return;P.dead=3.2;P.deadKind=kind;
@@ -445,7 +452,7 @@ function enterCar(c){
     const cop=cars.some(o=>o!==c&&o.type==='police'&&o.driver==='ai'&&Math.hypot(o.x-c.x,o.y-c.y)<500);if(cop)addWanted(1)}
   if(c.type==='police')addWanted(1);
   c.driver='player';c.ai=null;c.parked=false;P.mode='car';P.car=c;
-  popup={text:c.t.name,sub:T('cc')[c.type],t:2.6};sfxNoise(.08,.3,2500);
+  popup={text:c.t.name,sub:T('cc')[c.type],t:2.6};sfxEngStart();
 }
 function exitCar(){
   const c=P.car;if(c.speed>170){toast(T('tooFast'));return}
@@ -455,8 +462,8 @@ function exitCar(){
 }
 function updateFoot(dt){
   let mx=0,my=0;const kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),ky=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
-  if(kx||ky){const m=Math.hypot(kx,ky);mx=kx/m;my=ky/m}else{const j=joyVec();if(j){mx=j.dx*j.m;my=j.dy*j.m}}
-  const sprint=btn.hand.down||keys[' ']||keys.Shift,spd=sprint?205:118;
+  let jhard=false;if(kx||ky){const m=Math.hypot(kx,ky);mx=kx/m;my=ky/m}else{const j=joyVec();if(j){mx=j.dx*j.m;my=j.dy*j.m;jhard=j.m>.9}}
+  const sprint=btn.hand.down||keys[' ']||keys.Shift||jhard,spd=sprint?205:118;
   if(P.down>0){P.down-=dt;mx=my=0}
   const k=1-Math.exp(-(P.down>0?2:12)*dt);P.vx+=(mx*spd-P.vx)*k;P.vy+=(my*spd-P.vy)*k;
   P.x+=P.vx*dt;P.y+=P.vy*dt;const c=circlePush(P.x,P.y,8);if(c){P.x+=c.px;P.y+=c.py}
@@ -469,9 +476,9 @@ function playerCarInput(c){
   let th=0,st=0,hand=!!(btn.hand.down||keys[' ']);
   const up=keys.ArrowUp||keys.w,dn=keys.ArrowDown||keys.s,l=keys.ArrowLeft||keys.a,r=keys.ArrowRight||keys.d;
   if(up||dn||l||r){th=(up?1:0)-(dn?1:0);st=(r?1:0)-(l?1:0)}
-  else{const j=joyVec();
-    if(j&&j.m>.2){if(btn.rev.down){const df=angDiff(c.a,j.a+Math.PI);th=-1;st=-clamp(df*2.2,-1,1)}else{const df=angDiff(c.a,j.a);st=clamp(df*2.4,-1,1);th=Math.abs(df)>2.3?.35:j.m}}
-    else if(btn.rev.down)th=-1}
+  else{const vL=joyVecOf(joyL),vR=joyVecOf(joyR);
+    if(vL)th=clamp(-vL.vy*1.25,-1,1);
+    if(vR)st=clamp(vR.vx*1.25,-1,1);}
   c.throttle=th;c.steer=st;c.hand=hand;
 }
 
@@ -501,7 +508,7 @@ function aiChase(c,dt){
       if(Math.hypot(I.x-c.x,I.y-c.y)>100)ai.cw=I;else{let best=null,bd=1e9;for(const [ex,ey] of [[1,0],[-1,0],[0,1],[0,-1]]){const ni=ci+ex,nj=cj+ey;if(ni<0||nj<0||ni>NB||nj>NB)continue;const N=interPos(ni,nj),dd=Math.hypot(N.x-f.x,N.y-f.y);if(dd<bd){bd=dd;best=N}}ai.cw=best}}
     gx=ai.cw.x;gy=ai.cw.y}
   const df=angDiff(c.a,Math.atan2(gy-c.y,gx-c.x));c.steer=clamp(df*3,-1,1);
-  c.throttle=Math.abs(df)>2.2?.4:1;c.hand=Math.abs(df)>.9&&c.speed>200;
+  c.throttle=Math.abs(df)>2.2?.4:(d<170?.55:1);c.hand=Math.abs(df)>.9&&c.speed>200;
   if(d<90&&P.mode==='foot')c.throttle=c.vf>40?-1:.2;
   if(c.throttle>0&&Math.abs(c.vf)<15)ai.stuck+=dt;else ai.stuck=Math.max(0,ai.stuck-dt);
   if(ai.stuck>1.2){ai.rev=.9;ai.stuck=0}
@@ -523,7 +530,7 @@ function startMission(){
   else{mission={type,title:T('mHot'),stage:0,time:0,reward:1100,text:T('tLose')};setTimeout(()=>addWanted(3),600)}
   showBig(T('newJob'),mission.title,'#ffd23f');sfxTone([[660,.1],[880,.1],[660,.1],[880,.18]],'square',.06);
 }
-function completeMission(bonus){const r=mission.reward+(bonus||0);money+=r;showBig(T('jobDone'),'+ $'+NF(r),'#7dff7a');sfxTone([[523,.1],[659,.1],[784,.1],[1047,.3]],'triangle',.12);mission=null;boothCD=4;save()}
+function completeMission(bonus){const r=mission.reward+(bonus||0);money+=r;sfxCoin();showBig(T('jobDone'),'+ $'+NF(r),'#7dff7a');sfxTone([[523,.1],[659,.1],[784,.1],[1047,.3]],'triangle',.12);mission=null;boothCD=4;save()}
 function failMission(reason,quiet){if(mission&&mission.car)mission.car.mission=false;if(!quiet)showBig(T('jobFailedBig'),reason,'#ff5a4a');else toast(T('jobFailed'),'#ff7a6a');mission=null;boothCD=4}
 function missionTarget(){const m=mission;if(!m)return null;
   if(m.type==='delivery')return{...m.pts[m.stage],label:m.stage?T('lblDrop'):T('lblPackage')};
@@ -583,7 +590,7 @@ function update(dt){
       if(c.wl){skids.push([c.wl[0],c.wl[1],L[0],L[1]],[c.wr[0],c.wr[1],R[0],R[1]]);if(skids.length>900)skids.splice(0,skids.length-900)}c.wl=L;c.wr=R;if(rnd()<.35)part('smoke',L[0],L[1],rr(-15,15),rr(-15,15),.9,6,16,'#cfcfcf')}else c.wl=c.wr=null;
     if(!c.wreck&&c.hp<45&&rnd()<(c.hp<22?.5:.18)){const fx=Math.cos(c.a),fy=Math.sin(c.a);part('smoke',c.x+fx*c.t.l*.35,c.y+fy*c.t.l*.35,rr(-10,10),rr(-10,10),1.3,6,18,c.hp<22?'#2d2d2d':'#9a9a9a')}
     if(!c.wreck&&c.hp<=0&&c.burn<=0){c.burn=3.5;if(c.driver==='ai'){const p=pedAt(c.x+Math.sin(c.a)*25,c.y-Math.cos(c.a)*25,'flee',Math.sin(c.a)*150,-Math.cos(c.a)*150);c.driver=null;c.ai=null}if(c===P.car)toast(T('onFire'),'#ff8a3a')}
-    if(c.burn>0){c.burn-=dt;if(rnd()<.8)part('fire',c.x+rr(-12,12),c.y+rr(-8,8),rr(-10,10),rr(-10,10),rr(.3,.6),rr(6,12),14,'');if(rnd()<.4)part('smoke',c.x,c.y,rr(-20,20),rr(-20,20),1.8,10,26,'#262626');
+    if(c.burn>0){c.burn-=dt;if(c===P.car){burnBeepT-=dt;if(burnBeepT<=0){burnBeepT=.4;sfxBeep()}}if(rnd()<.8)part('fire',c.x+rr(-12,12),c.y+rr(-8,8),rr(-10,10),rr(-10,10),rr(.3,.6),rr(6,12),14,'');if(rnd()<.4)part('smoke',c.x,c.y,rr(-20,20),rr(-20,20),1.8,10,26,'#262626');
       if(c.burn<=0){c.wreck=true;c.spr=getSprite(c.type,c.color,true);c.siren=false;c.driver=c.driver==='player'?'player':null;explode(c.x,c.y);if(c===P.car){P.car=null;P.mode='foot';P.x=c.x;P.y=c.y;killPlayer('wasted')}}}
     // despawn
     const d=Math.hypot(c.x-f.x,c.y-f.y);
@@ -608,10 +615,10 @@ function update(dt){
   // wanted & police
   if(playing&&!P.dead){
     const chasers=cars.filter(c=>c.ai&&c.ai.mode==='chase');
-    if(wanted>0){policeSpawnT-=dt;const want=[0,2,3,5,7][wanted];if(chasers.length<want&&policeSpawnT<=0){policeSpawnT=1.6;const c=spawnTraffic(f,cam.vr+60,cam.vr+420,'police');if(c){c.ai.mode='chase';c.siren=true}}
-      const near=chasers.some(c=>Math.hypot(c.x-f.x,c.y-f.y)<650);if(near)coolT=0;else{coolT+=dt;if(coolT>9+wanted*2.5){wanted--;coolT=0;toast(wanted?T('wanted')+' '+wanted:T('lostPolice'),'#9fe39a')}}
+    if(wanted>0){policeSpawnT-=dt;const want=[0,1,2,3,4][wanted];if(chasers.length<want&&policeSpawnT<=0){policeSpawnT=2.8;const c=spawnTraffic(f,cam.vr+60,cam.vr+420,'police');if(c){c.ai.mode='chase';c.siren=true}}
+      const near=chasers.some(c=>Math.hypot(c.x-f.x,c.y-f.y)<650);if(near)coolT=0;else{coolT+=dt;if(coolT>6+wanted*1.6){wanted--;coolT=0;toast(wanted?T('wanted')+' '+wanted:T('lostPolice'),'#9fe39a')}}
       let bust=false;for(const c of chasers){const d=Math.hypot(c.x-f.x,c.y-f.y);if(P.mode==='foot'&&d<48)bust=true;else if(P.mode==='car'&&d<85&&P.car.speed<35&&c.speed<90)bust=true}
-      if(bust){bustT+=dt;if(bustT>(P.mode==='foot'?.5:1.3))killPlayer('busted')}else bustT=Math.max(0,bustT-dt)}
+      if(bust){bustT+=dt;if(bustT>(P.mode==='foot'?.9:2.1))killPlayer('busted')}else bustT=Math.max(0,bustT-dt)}
     else bustT=0}
   if(playing)updateMission(dt);
   // particles
@@ -826,9 +833,8 @@ const btn={act:{down:false},hand:{down:false},rev:{down:false}};
 let isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
 function layout(){
   const r=SA.r,b=SA.b,l=SA.l,t=SA.t,mmR=W<700?48:58;
-  btn.act.x=W-r-78;btn.act.y=H-b-100;btn.act.r=40;
-  btn.hand.x=W-r-178;btn.hand.y=H-b-62;btn.hand.r=33;
-  btn.rev.x=W-r-70;btn.rev.y=H-b-200;btn.rev.r=29;
+  const cx=W/2;btn.hand.x=cx-66;btn.hand.y=H-b-56;btn.hand.r=35;
+  btn.act.x=cx+66;btn.act.y=H-b-56;btn.act.r=35;
   const mmx=l+14+mmR,mmy=t+12+mmR;
   return{mmR,mmx,mmy,pause:{x:mmx-mmR,y:mmy+mmR+10,w:38,h:34},sound:{x:mmx-mmR+46,y:mmy+mmR+10,w:38,h:34}};
 }
@@ -883,14 +889,18 @@ function drawHUD(){
   if(P.dead>0){ctx.fillStyle=`rgba(0,0,0,${clamp((3.2-P.dead)/3.2,0,.6)})`;ctx.fillRect(0,0,W,H)}
   // controls
   if(isTouch){
-    if(joy.active){ctx.fillStyle='rgba(255,255,255,.1)';ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(joy.bx,joy.by,58,0,7);ctx.fill();ctx.stroke();
-      const v=joyVec(),kx=v?joy.bx+v.dx*v.m*55:joy.bx,ky=v?joy.by+v.dy*v.m*55:joy.by;ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(kx,ky,26,0,7);ctx.fill()}
-    else{const gx=SA.l+95,gy=H-SA.b-110;ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.arc(gx,gy,52,0,7);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.arc(gx,gy,22,0,7);ctx.fill()}
+    const stick=(j,gx,gy,lab)=>{
+      if(j.active){ctx.fillStyle='rgba(255,255,255,.1)';ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(j.bx,j.by,58,0,7);ctx.fill();ctx.stroke();
+        const v=joyVecOf(j),kx=v?j.bx+v.dx*v.m*55:j.bx,ky=v?j.by+v.dy*v.m*55:j.by;ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(kx,ky,26,0,7);ctx.fill()}
+      else{ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.arc(gx,gy,50,0,7);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(255,255,255,.16)';ctx.beginPath();ctx.arc(gx,gy,20,0,7);ctx.fill();
+        ctx.font='900 11px -apple-system,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillText(lab,gx,gy+72)}
+    };
+    stick(joyL,SA.l+92,H-SA.b-108,P.mode==='car'?T('hGas'):T('hMove'));
+    if(P.mode==='car')stick(joyR,W-SA.r-92,H-SA.b-108,T('hSteer'));
     const near=P.mode==='foot'&&nearestCar(72);
-    const drawBtn=(b,label,col,hot)=>{ctx.fillStyle=b.down?'rgba(255,255,255,.4)':hot?`rgba(255,210,63,${.35+Math.sin(time*6)*.15})`:'rgba(0,0,0,.35)';ctx.strokeStyle=hot?'#ffd23f':'rgba(255,255,255,.55)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();ctx.stroke();ctx.font=`900 ${b.r>35?15:12}px -apple-system,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(label,b.x,b.y+1)};
+    const drawBtn=(b,label,col,hot)=>{ctx.fillStyle=b.down?'rgba(255,255,255,.4)':hot?`rgba(255,210,63,${.35+Math.sin(time*6)*.15})`:'rgba(0,0,0,.4)';ctx.strokeStyle=hot?'#ffd23f':'rgba(255,255,255,.55)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();ctx.stroke();ctx.font='900 13px -apple-system,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(label,b.x,b.y+1)};
     drawBtn(btn.act,P.mode==='foot'?T('inb'):T('outb'),'#fff',!!near);
     drawBtn(btn.hand,P.mode==='car'?T('drift'):T('sprint'),'#fff');
-    if(P.mode==='car')drawBtn(btn.rev,T('rev'),'#fff');
   }
 }
 
@@ -901,18 +911,19 @@ function hitR(r,x,y){return x>=r.x-6&&x<=r.x+r.w+6&&y>=r.y-6&&y<=r.y+r.h+6}
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault();audioInit();if(e.pointerType==='touch')isTouch=true;
   if(state!=='play'||paused)return;const x=e.clientX,y=e.clientY,Lo=layout();
-  if(hitR(Lo.pause,x,y)){setPause(true);return}
-  if(hitR(Lo.sound,x,y)){setMuted(!muted);return}
+  if(hitR(Lo.pause,x,y)){sfxClick();setPause(true);return}
+  if(hitR(Lo.sound,x,y)){setMuted(!muted);sfxClick();return}
   if(isTouch){
-    if(hitB(btn.act,x,y)){btn.act.down=true;ptrs.set(e.pointerId,btn.act);action();return}
+    if(hitB(btn.act,x,y)){btn.act.down=true;ptrs.set(e.pointerId,btn.act);sfxClick();action();return}
     if(hitB(btn.hand,x,y)){btn.hand.down=true;ptrs.set(e.pointerId,btn.hand);return}
-    if(P.mode==='car'&&hitB(btn.rev,x,y)){btn.rev.down=true;ptrs.set(e.pointerId,btn.rev);return}
   }
-  if(!joy.active&&(x<W*.6||!isTouch)){joy.active=true;joy.id=e.pointerId;joy.bx=x;joy.by=y;joy.x=x;joy.y=y;ptrs.set(e.pointerId,joy)}
+  const useR=isTouch&&P.mode==='car'&&x>=W/2;
+  const j=useR?joyR:joyL;
+  if(!j.active){j.active=true;j.id=e.pointerId;j.bx=x;j.by=y;j.x=x;j.y=y;ptrs.set(e.pointerId,j)}
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
 },{passive:false});
-cv.addEventListener('pointermove',e=>{if(joy.active&&e.pointerId===joy.id){joy.x=e.clientX;joy.y=e.clientY;const dx=joy.x-joy.bx,dy=joy.y-joy.by,d=Math.hypot(dx,dy);if(d>80){joy.bx=joy.x-dx/d*80;joy.by=joy.y-dy/d*80}}},{passive:false});
-function ptrEnd(e){const b=ptrs.get(e.pointerId);if(b===joy){joy.active=false;joy.id=-1}else if(b)b.down=false;ptrs.delete(e.pointerId)}
+cv.addEventListener('pointermove',e=>{for(const j of [joyL,joyR]){if(j.active&&e.pointerId===j.id){j.x=e.clientX;j.y=e.clientY;const dx=j.x-j.bx,dy=j.y-j.by,d=Math.hypot(dx,dy);if(d>80){j.bx=j.x-dx/d*80;j.by=j.y-dy/d*80}}}},{passive:false});
+function ptrEnd(e){const b=ptrs.get(e.pointerId);if(b===joyL||b===joyR){b.active=false;b.id=-1}else if(b)b.down=false;ptrs.delete(e.pointerId)}
 cv.addEventListener('pointerup',ptrEnd);cv.addEventListener('pointercancel',ptrEnd);cv.addEventListener('lostpointercapture',ptrEnd);
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
@@ -935,12 +946,12 @@ function applyLang(){
   updateBest();
 }
 function setLang(l){lang=l;try{localStorage.setItem('hr_lang',l)}catch(e){}applyLang()}
-for(const b of document.querySelectorAll('.lang'))b.addEventListener('click',()=>setLang(b.dataset.l));
+for(const b of document.querySelectorAll('.lang'))b.addEventListener('click',()=>{sfxClick();setLang(b.dataset.l)});
 applyLang();
-function setPause(p){paused=p;pauseEl.classList.toggle('hidden',!p);for(const k in keys)keys[k]=false;joy.active=false;btn.act.down=btn.hand.down=btn.rev.down=false;if(p)save()}
-document.getElementById('play').addEventListener('click',()=>{audioInit();menuEl.classList.add('hidden');state='play';newGame();showBig(T('welcome'),T('welcomeSub'),'#ffd23f')});
-document.getElementById('resume').addEventListener('click',()=>{audioInit();setPause(false)});
-document.getElementById('restart').addEventListener('click',()=>{money=0;shownMoney=0;save();setPause(false);newGame()});
+function setPause(p){paused=p;pauseEl.classList.toggle('hidden',!p);for(const k in keys)keys[k]=false;joyL.active=joyR.active=false;btn.act.down=btn.hand.down=false;if(p)save()}
+document.getElementById('play').addEventListener('click',()=>{audioInit();sfxClick();menuEl.classList.add('hidden');state='play';newGame();showBig(T('welcome'),T('welcomeSub'),'#ffd23f')});
+document.getElementById('resume').addEventListener('click',()=>{audioInit();sfxClick();setPause(false)});
+document.getElementById('restart').addEventListener('click',()=>{audioInit();sfxClick();money=0;shownMoney=0;save();setPause(false);newGame()});
 
 // ================= Loop =================
 // attract mode population
