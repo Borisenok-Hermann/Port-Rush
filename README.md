@@ -1,5 +1,7 @@
 # Port Rush
 
+© 2026 Dennis Hermann (Port Rush). **Alle Rechte vorbehalten / All rights reserved** – siehe `LICENSE`. Kopieren, Ändern oder Weitergeben nur mit schriftlicher Erlaubnis.
+
 Top-Down-Gangster-Action in einer Hafenstadt – Web-Spiel fürs iPhone (Deutsch/Englisch).
 
 **Version 2.0**
